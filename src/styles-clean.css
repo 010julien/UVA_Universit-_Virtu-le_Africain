@@ -1,0 +1,87 @@
+/* CSS Standard pour UVA - Sans Tailwind */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Base styles */
+* {
+  border-color: #e5e7eb;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles pour l'accessibilité */
+*:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* Amélioration de la lisibilité */
+p, li {
+  line-height: 1.625;
+}
+
+/* Styles pour les éléments interactifs */
+button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Styles pour les images responsives */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Animations personnalisées */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Animations pour les éléments flottants */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.float:nth-child(3) {
+  animation-delay: -4s;
+}
+
+/* Réduction des animations pour les utilisateurs qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
